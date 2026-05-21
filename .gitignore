@@ -1,0 +1,32 @@
+# Dependencias y builds
+node_modules/
+dist/
+.next/
+out/
+build/
+*.tsbuildinfo
+
+# Secretos y entorno local
+.env
+.env.*
+!.env.example
+
+# Backend
+back/uploads/
+back/src/generated/prisma/
+
+# IDE y herramientas
+.cursor/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Datos geográficos pesados (descargar o generar localmente; no subir a GitHub)
+SECCION_INE_2024.zip
+SECCION_shp/
+SECCION_shp_full/
+_tmp_ine/
+
+# Logs
+*.log
+npm-debug.log*

@@ -1,0 +1,8 @@
+-- CreateEnum
+CREATE TYPE "TipoServicioUrbano" AS ENUM ('PODA_ARBOLES', 'DESAZOLVE_COLADERAS', 'BACHEO', 'REPARACION_LUMINARIA', 'BALIZAMIENTO');
+
+-- AlterTable
+ALTER TABLE "Reporte" ADD COLUMN "tipoServicio" "TipoServicioUrbano",
+ADD COLUMN "fotoAntesUrl" TEXT,
+ADD COLUMN "latitud" DOUBLE PRECISION,
+ADD COLUMN "longitud" DOUBLE PRECISION;

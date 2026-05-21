@@ -1,0 +1,6 @@
+-- Ejemplo: agregar calles al catálogo (ejecutar en pgAdmin sobre la base servicios_urbanos).
+-- Sustituye los nombres por el listado oficial. Cada fila debe tener id único (puede ser gen_random_uuid()::text).
+--
+-- INSERT INTO "calle_coyoacan" ("id", "nombre", "activa", "createdAt")
+-- VALUES (gen_random_uuid()::text, 'Nombre exacto de la vialidad', true, CURRENT_TIMESTAMP)
+-- ON CONFLICT ("nombre") DO NOTHING;

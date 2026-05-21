@@ -1,0 +1,398 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Pins personalizados (Leaflet divIcon) */
+.leaflet-container .su-pin-map {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* —— Hero panel inicio (dashboard) —— */
+@keyframes su-hero-blob-1 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.5;
+  }
+  45% {
+    transform: translate(9%, -8%) scale(1.1);
+    opacity: 0.75;
+  }
+}
+
+@keyframes su-hero-blob-2 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.42;
+  }
+  48% {
+    transform: translate(-10%, 6%) scale(1.06);
+    opacity: 0.68;
+  }
+}
+
+@keyframes su-hero-blob-3 {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.18);
+    opacity: 0.55;
+  }
+}
+
+@keyframes su-hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes su-hero-dash {
+  from {
+    stroke-dashoffset: 420;
+    opacity: 0.35;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 0.9;
+  }
+}
+
+@keyframes su-hero-dot-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+}
+
+.su-hero-blob-1 {
+  animation: su-hero-blob-1 20s ease-in-out infinite;
+}
+
+.su-hero-blob-2 {
+  animation: su-hero-blob-2 24s ease-in-out infinite -2s;
+}
+
+.su-hero-blob-3 {
+  animation: su-hero-blob-3 18s ease-in-out infinite -4s;
+}
+
+.su-hero-glow-ring {
+  border-radius: inherit;
+  opacity: 0.85;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 0 0 1px rgba(16, 185, 129, 0.28),
+    0 0 60px -12px rgba(16, 185, 129, 0.22),
+    0 0 100px -30px rgba(20, 184, 166, 0.12);
+  animation: su-hero-pulse-ring 11s ease-in-out infinite;
+}
+
+.dark .su-hero-glow-ring {
+  opacity: 0.55;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 0 0 1px rgba(52, 211, 153, 0.2),
+    0 0 50px -14px rgba(16, 185, 129, 0.12);
+}
+
+@keyframes su-hero-pulse-ring {
+  0%,
+  100% {
+    filter: saturate(1) brightness(1);
+    opacity: 0.8;
+  }
+  45% {
+    filter: saturate(1.08) brightness(1.03);
+    opacity: 1;
+  }
+}
+
+.su-hero-fade-up {
+  animation: su-hero-fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 0;
+}
+
+.su-hero-fade-up-1 {
+  animation-delay: 0.05s;
+}
+.su-hero-fade-up-2 {
+  animation-delay: 0.22s;
+}
+.su-hero-fade-up-3 {
+  animation-delay: 0.4s;
+}
+.su-hero-fade-up-4 {
+  animation-delay: 0.56s;
+}
+
+.su-hero-svg-stroke {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: su-hero-dash 2.8s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+  animation-delay: 0.65s;
+}
+
+.su-hero-svg-dot {
+  opacity: 0;
+  animation: su-hero-dot-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.su-hero-svg-dot--1 {
+  animation-delay: 1.05s;
+}
+.su-hero-svg-dot--2 {
+  animation-delay: 1.25s;
+}
+.su-hero-svg-dot--3 {
+  animation-delay: 1.45s;
+}
+
+@keyframes su-hero-lamp-twinkle-halo {
+  0%,
+  39% {
+    opacity: 0.05;
+  }
+  43% {
+    opacity: 0.6;
+  }
+  45% {
+    opacity: 0.16;
+  }
+  47% {
+    opacity: 0.95;
+  }
+  51% {
+    opacity: 0.46;
+  }
+  53% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.62;
+  }
+  56% {
+    opacity: 0.94;
+  }
+  93% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0.05;
+  }
+}
+
+@keyframes su-hero-lamp-twinkle-core {
+  0%,
+  39% {
+    opacity: 0.22;
+  }
+  47% {
+    opacity: 0.93;
+  }
+  51% {
+    opacity: 0.42;
+  }
+  53% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 0.93;
+  }
+  100% {
+    opacity: 0.24;
+  }
+}
+
+@keyframes su-pine-sway-soft {
+  0% {
+    transform: rotate(-1.05deg);
+  }
+  100% {
+    transform: rotate(1.15deg);
+  }
+}
+
+.dark .su-hero-lamp-halo.su-hero-lamp-seq-a,
+.dark .su-hero-lamp-halo.su-hero-lamp-seq-b,
+.dark .su-hero-lamp-halo.su-hero-lamp-seq-c,
+.dark .su-hero-lamp-halo.su-hero-lamp-seq-d {
+  fill: rgb(251 243 207 / 0.35);
+}
+
+.su-hero-lamp-post {
+  stroke: rgb(113 113 122 / 0.85);
+}
+
+.dark .su-hero-lamp-post {
+  stroke: rgb(115 115 125 / 0.95);
+}
+
+.su-hero-lamp-arm-top {
+  stroke: rgb(148 163 184 / 0.75);
+  fill: none;
+}
+
+.dark .su-hero-lamp-arm-top {
+  stroke: rgb(161 161 170 / 0.82);
+  fill: none;
+}
+
+.su-hero-lamp-halo {
+  fill: rgb(251 243 207 / 0.22);
+  opacity: 0.04;
+  filter: none;
+  animation: su-hero-lamp-twinkle-halo 14s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+.su-hero-lamp-core {
+  fill: rgb(250 237 173);
+  opacity: 0.22;
+  filter: none;
+  animation: su-hero-lamp-twinkle-core 14.45s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+.su-hero-lamp-halo.su-hero-lamp-seq-b {
+  animation-duration: 14.75s;
+}
+.su-hero-lamp-core.su-hero-lamp-seq-b {
+  animation-duration: 15.05s;
+}
+.su-hero-lamp-halo.su-hero-lamp-seq-c {
+  animation-duration: 13.9s;
+}
+.su-hero-lamp-core.su-hero-lamp-seq-c {
+  animation-duration: 13.72s;
+}
+.su-hero-lamp-halo.su-hero-lamp-seq-d {
+  animation-duration: 14.62s;
+}
+.su-hero-lamp-core.su-hero-lamp-seq-d {
+  animation-duration: 13.92s;
+}
+
+.dark .su-hero-lamp-core {
+  fill: rgb(253 232 169);
+}
+
+.su-hero-lamp-seq-a.su-hero-lamp-core,
+.su-hero-lamp-seq-a.su-hero-lamp-halo {
+  animation-delay: 0.82s;
+}
+.su-hero-lamp-seq-b.su-hero-lamp-core,
+.su-hero-lamp-seq-b.su-hero-lamp-halo {
+  animation-delay: 1.12s;
+}
+.su-hero-lamp-seq-c.su-hero-lamp-core,
+.su-hero-lamp-seq-c.su-hero-lamp-halo {
+  animation-delay: 1.42s;
+}
+.su-hero-lamp-seq-d.su-hero-lamp-core,
+.su-hero-lamp-seq-d.su-hero-lamp-halo {
+  animation-delay: 1.72s;
+}
+
+.su-hero-pine-sway {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: su-pine-sway-soft 16s ease-in-out infinite alternate;
+  filter: none;
+  backface-visibility: hidden;
+}
+
+.su-hero-svg {
+  isolation: isolate;
+}
+
+.su-hero-pine-sway--delayed {
+  animation-delay: -5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .su-hero-pine-sway,
+  .su-hero-pine-sway--delayed {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .su-hero-lamp-core {
+    animation: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+
+  .su-hero-lamp-halo {
+    animation: none !important;
+    filter: none !important;
+    opacity: 0.82 !important;
+  }
+
+  .su-hero-blob-1,
+  .su-hero-blob-2,
+  .su-hero-blob-3,
+  .su-hero-glow-ring {
+    animation: none !important;
+    filter: none;
+    opacity: 0.72;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      0 0 0 1px rgba(16, 185, 129, 0.22);
+  }
+
+  .su-hero-fade-up {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .su-hero-svg-stroke {
+    animation: none !important;
+    stroke-dashoffset: 0;
+    opacity: 0.7;
+  }
+
+  .su-hero-svg-dot {
+    animation: none !important;
+    opacity: 0.75 !important;
+  }
+}

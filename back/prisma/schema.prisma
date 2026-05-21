@@ -1,0 +1,203 @@
+generator client {
+
+  provider = "prisma-client"
+
+  output   = "../src/generated/prisma"
+
+}
+
+
+
+datasource db {
+
+  provider = "postgresql"
+
+}
+
+
+
+enum EstadoReporte {
+
+  RECIBIDO
+
+  EN_SEGUIMIENTO
+
+  ATENDIDO
+
+}
+
+
+
+enum TipoServicioUrbano {
+
+  PODA_ARBOLES
+
+  DESAZOLVE_COLADERAS
+
+  BACHEO
+
+  REPARACION_LUMINARIA
+
+  BALIZAMIENTO
+
+  FUGA_AGUA
+
+  PIPA_AGUA
+
+}
+
+
+
+enum RolUsuario {
+
+  CIUDADANO
+
+  ADMIN
+
+}
+
+
+
+model CalleCoyoacan {
+
+  id       String   @id @default(cuid())
+
+  nombre   String   @unique
+
+  activa   Boolean  @default(true)
+
+  createdAt DateTime @default(now())
+
+
+
+  reportesEntreCalle1 Reporte[] @relation("ReporteEntreCalle1")
+
+  reportesEntreCalle2 Reporte[] @relation("ReporteEntreCalle2")
+
+
+
+  @@map("calle_coyoacan")
+
+}
+
+
+
+model User {
+
+  id              String   @id @default(cuid())
+
+  nombre          String
+
+  apellidoPaterno String
+
+  apellidoMaterno String
+
+  email           String   @unique
+
+  direccion       String
+
+  telefono        String   @unique
+
+  codigoPostal    String
+
+  colonia         String
+
+  seccion         String
+
+  passwordHash    String
+
+  rol             RolUsuario @default(CIUDADANO)
+
+  /** Cuenta activa tras abrir el enlace del correo de verificación. */
+  emailVerifiedAt            DateTime?
+  emailVerificationToken     String?   @unique
+  emailVerificationExpiresAt DateTime?
+
+  createdAt       DateTime @default(now())
+
+  updatedAt       DateTime @updatedAt
+
+  reportes                   Reporte[] @relation("ReporteCreadoPor")
+
+  reportesMarcadosAtendidos  Reporte[] @relation("ReporteMarcadoAtendidoPor")
+
+
+
+  @@map("user")
+
+}
+
+
+
+model Reporte {
+
+  id                String              @id @default(cuid())
+
+  numeroConsecutivo Int                 @unique @default(autoincrement())
+
+  userId            String
+
+  user              User                @relation("ReporteCreadoPor", fields: [userId], references: [id], onDelete: Cascade)
+
+  marcoAtendidoPorUserId  String?
+
+  marcoAtendidoPor        User?               @relation("ReporteMarcadoAtendidoPor", fields: [marcoAtendidoPorUserId], references: [id], onDelete: SetNull)
+
+  tipoServicio      TipoServicioUrbano?
+
+  titulo            String
+
+  descripcion       String
+
+  ubicacion         String?
+
+  entreCalle1Id     String?
+
+  entreCalle1       CalleCoyoacan?      @relation("ReporteEntreCalle1", fields: [entreCalle1Id], references: [id], onDelete: SetNull)
+
+  entreCalle2Id     String?
+
+  entreCalle2       CalleCoyoacan?      @relation("ReporteEntreCalle2", fields: [entreCalle2Id], references: [id], onDelete: SetNull)
+
+  codigoPostal      String?
+  colonia           String?
+  calle             String?
+  numeroExterior    String?
+  numeroInterior    String?
+
+  fotoAntesUrl      String?
+
+  latitud           Float
+
+  longitud          Float
+
+  estado            EstadoReporte       @default(RECIBIDO)
+
+  areaAlcaldia      String?
+
+  fechaTurno        DateTime?
+
+  responsableArea   String?
+
+  fotoDespuesUrl    String?
+
+  cuadrillaAtencion String?
+
+  atendidoPor       String?
+
+  fechaAtencion     DateTime?
+
+  createdAt         DateTime            @default(now())
+
+  updatedAt         DateTime            @updatedAt
+
+
+
+  @@index([userId])
+
+  @@index([userId, estado])
+
+  @@index([marcoAtendidoPorUserId])
+
+}
+
